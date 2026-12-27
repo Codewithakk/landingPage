@@ -8,11 +8,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 
 const RAD = Math.PI / 180;
 
-/**
- * Dotted globe on a canvas (orthographic projection, no map library).
- * Turns to Dubai when it scrolls into view, pauses off-screen to save battery,
- * and dynamically tethers the floating "Dubai, UAE" label to the marker so it never clips.
- */
+
 function Globe({ entered, visible }) {
   const canvasRef = useRef(null);
   const labelRef = useRef(null);
@@ -64,7 +60,6 @@ function Globe({ entered, visible }) {
         return [cx + x * r, cy - y * r, z];
       };
 
-      // Subtle outer orbital ring echoing the Hero constellation.
       ctx.save();
       ctx.setLineDash([2, 6]);
       ctx.strokeStyle = 'rgba(200,164,106,0.22)';
@@ -74,7 +69,6 @@ function Globe({ entered, visible }) {
       ctx.stroke();
       ctx.restore();
 
-      // Atmospheric sphere body.
       const g = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.35, r * 0.08, cx, cy, r);
       g.addColorStop(0, 'rgba(200,164,106,0.13)');
       g.addColorStop(0.7, 'rgba(200,164,106,0.03)');
@@ -87,7 +81,6 @@ function Globe({ entered, visible }) {
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // Equator hairline.
       ctx.strokeStyle = 'rgba(200,164,106,0.11)';
       ctx.lineWidth = 0.8;
       ctx.beginPath();
@@ -103,7 +96,7 @@ function Globe({ entered, visible }) {
       }
       ctx.stroke();
 
-      // Dotted globe surface.
+
       for (const [lat, lon] of dots) {
         const [x, y, z] = project(lat, lon);
         if (z <= 0) continue;
@@ -113,7 +106,6 @@ function Globe({ entered, visible }) {
         ctx.fill();
       }
 
-      // Dubai headquarters marker + dynamic label positioning.
       const [mx, my, mz] = project(PRESENCE.lat * RAD, PRESENCE.lon * RAD);
       if (mz > 0) {
         for (let i = 0; i < 2; i++) {

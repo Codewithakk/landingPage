@@ -3,7 +3,6 @@ import SectionHeading from '../components/SectionHeading';
 import Icon from '../components/Icon';
 import { CATEGORIES, COMPANIES } from '../data/content';
 
-/** Abstract artwork per category (SVG, so no stock photos). It zooms and shifts on hover. */
 function Art({ kind }) {
   const shapes = {
     people: <><circle cx="70" cy="60" r="26" /><circle cx="130" cy="70" r="18" /><path d="M20 150c10-40 40-60 50-60s40 20 50 60" /><path d="M110 150c6-30 20-44 30-44s28 14 34 44" /></>,

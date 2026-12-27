@@ -1,10 +1,4 @@
 import { validateContact } from '../shared/validateContact.js';
-
-/**
- * POST /api/contact: Vercel / Netlify-style serverless function (also mounted by vite.config.js in dev).
- * Validates the enquiry and, when CONTACT_WEBHOOK_URL is set, forwards it there (e.g. a CRM or mail webhook).
- * Without a webhook it logs the enquiry, which is enough for the prototype.
- */
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.statusCode = 405;
@@ -13,7 +7,7 @@ export default async function handler(req, res) {
   }
   const body = typeof req.body === 'object' && req.body ? req.body : await readJson(req);
   const { ok, errors, value, spam } = validateContact(body);
-  if (spam) return send(res, { ok: true }); // honeypot filled: pretend success
+  if (spam) return send(res, { ok: true });
   if (!ok) { res.statusCode = 400; return send(res, { ok: false, errors }); }
 
   const hook = process.env.CONTACT_WEBHOOK_URL;

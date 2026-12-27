@@ -1,4 +1,4 @@
-/** Line icons drawn for this site (no icon library). */
+
 const PATHS = {
   people: (
     <>

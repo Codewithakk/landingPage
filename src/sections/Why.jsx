@@ -3,7 +3,7 @@ import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import { WHY } from '../data/content';
 
-/** Five differentiators as an accessible accordion on mobile/touch and a hover/focus list on desktop. */
+
 export default function Why() {
   const [open, setOpen] = useState(0);
   const btnRefs = useRef([]);

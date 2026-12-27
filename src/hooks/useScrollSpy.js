@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-/** Id of the section currently in the middle of the viewport (for the active nav link). */
+
 export function useScrollSpy(ids) {
   const [active, setActive] = useState('');
   const key = ids.join('|');

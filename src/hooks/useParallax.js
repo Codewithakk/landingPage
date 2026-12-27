@@ -1,11 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from './useReducedMotion';
 
-/**
- * Moves the element by `speed` × its distance from the viewport centre, on a single rAF loop.
- * Writes a CSS variable (--parallax) so layout stays in CSS. Off for reduced motion and small screens,
- * and reacts dynamically when the viewport crosses the breakpoint.
- */
 export function useParallax(speed = 0.15) {
   const ref = useRef(null);
   const reduced = useReducedMotion();

@@ -1,7 +1,6 @@
 import Reveal from './Reveal';
 import SplitText from './SplitText';
 
-/** Eyebrow + title (+ optional lead) used by every section, so the hierarchy stays consistent. */
 export default function SectionHeading({ id, eyebrow, title, lead, align = 'left', tone = 'light' }) {
   return (
     <header className={`section-heading section-heading--${align} section-heading--${tone}`}>

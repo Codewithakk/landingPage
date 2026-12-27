@@ -6,7 +6,6 @@ import { useScrollSpy } from '../hooks/useScrollSpy';
 
 const IDS = NAV.map((n) => n.id);
 
-/** Sticky header: transparent over the hero, frosted glass + progress hairline on scroll; full-screen menu on mobile. */
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);

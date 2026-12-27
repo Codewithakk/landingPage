@@ -1,10 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LogoMark } from '../components/Logo';
 
-/**
- * Short page-entry transition (≈1.2 s total): the mark draws, then a curtain lifts.
- * Skipped entirely for reduced motion. Never blocks content for long.
- */
 export default function Loader() {
   const [phase, setPhase] = useState('in');
   useEffect(() => {

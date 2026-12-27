@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from './useReducedMotion';
 
-/** Counts from 0 to `target` (ease-out) once `start` is true. */
 export function useCountUp(target, start, duration = 1400) {
   const reduced = useReducedMotion();
   const [value, setValue] = useState(0);

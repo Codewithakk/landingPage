@@ -1,4 +1,4 @@
-/** Shared by the browser form and the /api/contact function, so both apply the same rules. */
+
 export function validateContact(input = {}) {
   const v = {
     name: String(input.name ?? '').trim(),

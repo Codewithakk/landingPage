@@ -1,13 +1,3 @@
-/**
- * All homepage copy in one place.
- *
- * Source: the assignment brief (section names, headline, categories, companies, differentiators, HQ).
- * The brief names "Praya Holding – Website Content, Stratify Theme (v8)" as the primary content reference;
- * that document was not supplied with the brief, so descriptive sentences here are written to the brief and
- * should be replaced with the approved copy. No statistics, achievements, certifications or clients are invented:
- * the only figures shown are counts taken from the brief itself (6 categories, 7 companies, 1 headquarters).
- * Contact details and social URLs are placeholders (see CONTACT) until confirmed.
- */
 
 export const NAV = [
   { id: 'about', label: 'About' },
@@ -42,7 +32,7 @@ export const INTRO = {
   ],
 };
 
-/** Six business categories. `companies` links each category to the companies below. */
+
 export const CATEGORIES = [
   {
     id: 'hr',
@@ -133,7 +123,6 @@ export const PRESENCE = {
   timeZone: 'Asia/Dubai',
 };
 
-/** Counts taken from the brief itself; no other statistics are shown. */
 export const FACTS = [
   { value: 6, label: 'Business categories' },
   { value: 7, label: 'Companies in the group' },
@@ -145,7 +134,6 @@ export const CLOSING = {
   text: 'Whether you are looking for a partner, a service from one of our companies or a conversation with the group, we would like to hear from you.',
 };
 
-/** Placeholders: replace with confirmed details before publishing. */
 export const CONTACT = {
   email: 'info@prayaholding.example',
   address: 'Dubai, United Arab Emirates',

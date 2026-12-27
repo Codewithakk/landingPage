@@ -1,4 +1,4 @@
-/** Praya Holding wordmark: a geometric "P" built from a square and an arc, the group frame around it. */
+
 export function LogoMark({ size = 36 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className="logo-mark">

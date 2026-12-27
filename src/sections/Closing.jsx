@@ -7,10 +7,6 @@ import { validateContact } from '../../shared/validateContact.js';
 
 const EMPTY = { name: '', email: '', interest: '', message: '', company_website: '' };
 
-/**
- * Closing call to action with an enquiry form. Posts to /api/contact (serverless function, see /api);
- * if the API is unreachable (e.g. static hosting) it falls back to opening the visitor's email client.
- */
 export default function Closing() {
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});

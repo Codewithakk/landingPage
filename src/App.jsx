@@ -11,7 +11,7 @@ import Closing from './sections/Closing';
 import Footer from './sections/Footer';
 
 export default function App() {
-  // Shared between the category cards and the company filter: picking a category highlights its companies.
+
   const [filter, setFilter] = useState(null);
   return (
     <>

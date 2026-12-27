@@ -1,4 +1,4 @@
-/** Link styled as a button. `variant`: primary | ghost | text. */
+
 export default function Button({ href, variant = 'primary', children, arrow = true, ...rest }) {
   return (
     <a href={href} className={`btn btn--${variant}`} {...rest}>

@@ -3,11 +3,6 @@ import SectionHeading from '../components/SectionHeading';
 import { CompanyMark, LogoMark } from '../components/Logo';
 import { CATEGORIES, COMPANIES } from '../data/content';
 
-/**
- * The group structure: Praya Holding as the parent, the seven companies beneath it.
- * A category filter (also set by clicking a category card) highlights the matching companies;
- * the others dim smoothly but stay visible so the full group is always shown.
- */
 export default function Companies({ filter, setFilter }) {
   const catTitle = (id) => CATEGORIES.find((c) => c.id === id)?.title;
   const matchCount = filter ? COMPANIES.filter((c) => c.category === filter).length : COMPANIES.length;

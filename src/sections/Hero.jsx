@@ -5,10 +5,7 @@ import { LogoMark } from '../components/Logo';
 import { HERO, COMPANIES, CATEGORIES } from '../data/content';
 import { useParallax } from '../hooks/useParallax';
 
-/**
- * Group constellation: Praya Holding at the centre, the seven companies on an orbit around it,
- * linked to the parent. Hovering / focusing / tapping a company names it and its category.
- */
+
 function Constellation() {
   const [active, setActive] = useState(null);
   const R = 200;
