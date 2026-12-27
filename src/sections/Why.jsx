@@ -1,11 +1,28 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import { WHY } from '../data/content';
 
-/** Five differentiators as an accessible accordion on mobile and a hover/focus list on desktop. */
+/** Five differentiators as an accessible accordion on mobile/touch and a hover/focus list on desktop. */
 export default function Why() {
   const [open, setOpen] = useState(0);
+  const btnRefs = useRef([]);
+
+  const canHover = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
+
+  const onKeyDown = (e, i) => {
+    let next = -1;
+    if (e.key === 'ArrowDown') next = (i + 1) % WHY.length;
+    else if (e.key === 'ArrowUp') next = (i - 1 + WHY.length) % WHY.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = WHY.length - 1;
+    if (next !== -1) {
+      e.preventDefault();
+      setOpen(next);
+      btnRefs.current[next]?.focus();
+    }
+  };
+
   return (
     <section className="section why" id="why" aria-labelledby="why-title">
       <div className="container why__grid">
@@ -18,11 +35,18 @@ export default function Why() {
         </div>
         <ol className="why__list">
           {WHY.map((w, i) => (
-            <Reveal as="li" key={w.title} delay={i * 90} className={`why__item ${open === i ? 'is-open' : ''}`}>
+            <Reveal as="li" key={w.title} delay={i * 80} className={`why__item ${open === i ? 'is-open' : ''}`}>
               <h3 className="why__title">
                 <button
-                  type="button" aria-expanded={open === i} aria-controls={`why-${i}`} id={`why-btn-${i}`}
-                  onClick={() => setOpen(i)} onMouseEnter={() => setOpen(i)} onFocus={() => setOpen(i)}
+                  ref={(el) => { btnRefs.current[i] = el; }}
+                  type="button"
+                  aria-expanded={open === i}
+                  aria-controls={`why-${i}`}
+                  id={`why-btn-${i}`}
+                  onClick={() => setOpen(i)}
+                  onMouseEnter={() => { if (canHover()) setOpen(i); }}
+                  onFocus={() => setOpen(i)}
+                  onKeyDown={(e) => onKeyDown(e, i)}
                 >
                   <span className="why__index">0{i + 1}</span>
                   <span className="why__label">{w.title}</span>

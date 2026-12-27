@@ -34,7 +34,10 @@ export default function Categories({ onPick }) {
           {CATEGORIES.map((c, i) => (
             <Reveal as="li" key={c.id} delay={(i % 3) * 110} className="category">
               <a href="#companies" className="category__link" onClick={() => onPick(c.id)} aria-describedby={`cat-${c.id}-co`}>
-                <div className="category__media"><Art kind={c.icon} /></div>
+                <div className="category__media">
+                  <span className="category__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <Art kind={c.icon} />
+                </div>
                 <div className="category__body">
                   <span className="category__icon"><Icon name={c.icon} /></span>
                   <h3 className="category__title">{c.title}</h3>

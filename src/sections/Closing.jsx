@@ -15,7 +15,29 @@ export default function Closing() {
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [state, setState] = useState('idle');
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const set = (k) => (e) => {
+    const value = e.target.value;
+    setForm((f) => ({ ...f, [k]: value }));
+    if (errors[k]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[k];
+        return next;
+      });
+    }
+  };
+
+  const onBlur = (k) => () => {
+    if (!form[k]) return;
+    const v = validateContact(form);
+    setErrors((prev) => {
+      const next = { ...prev };
+      if (v.errors[k]) next[k] = v.errors[k];
+      else delete next[k];
+      return next;
+    });
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -42,7 +64,16 @@ export default function Closing() {
   const field = (k, label, props = {}, Tag = 'input') => (
     <div className={`field ${errors[k] ? 'has-error' : ''}`}>
       <label htmlFor={`f-${k}`}>{label}</label>
-      <Tag id={`f-${k}`} name={k} value={form[k]} onChange={set(k)} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `e-${k}` : undefined} {...props} />
+      <Tag
+        id={`f-${k}`}
+        name={k}
+        value={form[k]}
+        onChange={set(k)}
+        onBlur={onBlur(k)}
+        aria-invalid={!!errors[k]}
+        aria-describedby={errors[k] ? `e-${k}` : undefined}
+        {...props}
+      />
       {errors[k] && <span className="field__error" id={`e-${k}`}>{errors[k]}</span>}
     </div>
   );
@@ -65,23 +96,28 @@ export default function Closing() {
             <div className="contact-form__done" role="status">
               <h3>Thank you.</h3>
               <p>Your message has been received. The group team will be in touch.</p>
-              <button type="button" className="btn btn--ghost" onClick={() => setState('idle')}><span className="btn__label">Send another message</span></button>
+              <button type="button" className="btn btn--ghost" onClick={() => setState('idle')}>
+                <span className="btn__label">Send another message</span>
+              </button>
             </div>
           ) : (
             <>
               <div className="contact-form__row">
-                {field('name', 'Name', { autoComplete: 'name', required: true })}
-                {field('email', 'Email', { type: 'email', autoComplete: 'email', required: true })}
+                {field('name', 'Name', { autoComplete: 'name', placeholder: 'Your full name', required: true })}
+                {field('email', 'Email', { type: 'email', autoComplete: 'email', placeholder: 'you@company.com', required: true })}
               </div>
               {field('interest', 'Area of interest', {
-                children: [<option key="" value="">General enquiry</option>, ...CATEGORIES.map((c) => <option key={c.id} value={c.title}>{c.title}</option>)],
+                children: [
+                  <option key="" value="">General enquiry</option>,
+                  ...CATEGORIES.map((c) => <option key={c.id} value={c.title}>{c.title}</option>),
+                ],
               }, 'select')}
-              {field('message', 'Message', { rows: 4, required: true }, 'textarea')}
+              {field('message', 'Message', { rows: 4, placeholder: 'How can we help you?', required: true }, 'textarea')}
               <div className="hp" aria-hidden="true">
                 <label htmlFor="f-website">Website</label>
-                <input id="f-website" tabIndex={-1} autoComplete="off" value={form.company_website} onChange={set('company_website')} />
+                <input id="f-website" name="company_website" tabIndex={-1} autoComplete="off" value={form.company_website} onChange={set('company_website')} />
               </div>
-              <button type="submit" className="btn btn--primary" disabled={state === 'sending'}>
+              <button type="submit" className="btn btn--primary" disabled={state === 'sending'} aria-busy={state === 'sending'}>
                 <span className="btn__label">{state === 'sending' ? 'Sending…' : 'Send enquiry'}</span>
                 <Icon name="arrow" size={18} className="btn__arrow" />
               </button>

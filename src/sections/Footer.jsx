@@ -2,7 +2,7 @@ import Logo from '../components/Logo';
 import Icon from '../components/Icon';
 import { NAV, COMPANIES, CONTACT } from '../data/content';
 
-export default function Footer() {
+export default function Footer({ onPick }) {
   return (
     <footer className="site-footer">
       <div className="container site-footer__grid">
@@ -17,7 +17,13 @@ export default function Footer() {
         </nav>
         <div>
           <h2 className="site-footer__h">Companies</h2>
-          <ul>{COMPANIES.map((c) => <li key={c.id}><a href="#companies">{c.name}</a></li>)}</ul>
+          <ul>
+            {COMPANIES.map((c) => (
+              <li key={c.id}>
+                <a href="#companies" onClick={() => onPick?.(c.category)}>{c.name}</a>
+              </li>
+            ))}
+          </ul>
         </div>
         <div>
           <h2 className="site-footer__h">Contact</h2>
@@ -27,7 +33,11 @@ export default function Footer() {
           </address>
           <ul className="socials">
             {CONTACT.socials.map((s) => (
-              <li key={s.label}><a href={s.href} aria-label={`Praya Holding on ${s.label}`}><Icon name={s.icon} size={20} /></a></li>
+              <li key={s.label}>
+                <a href={s.href} aria-label={`Praya Holding on ${s.label}`}>
+                  <Icon name={s.icon} size={20} />
+                </a>
+              </li>
             ))}
           </ul>
         </div>

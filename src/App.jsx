@@ -26,7 +26,7 @@ export default function App() {
         <Presence />
         <Closing />
       </main>
-      <Footer />
+      <Footer onPick={setFilter} />
     </>
   );
 }
